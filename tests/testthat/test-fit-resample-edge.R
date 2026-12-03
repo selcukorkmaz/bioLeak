@@ -282,6 +282,7 @@ test_that("fit_resample supports parsnip learners when available", {
 })
 
 test_that("'No successful folds' says why when every metric is NA", {
+  skip_if_not_installed("glmnet")
   set.seed(1)
   df <- data.frame(id = 1:40, g = rep(1:4, each = 10), x = rnorm(40))
   df$y <- factor(ifelse(df$g <= 2, "a", "b"))  # every test fold is single-class
@@ -339,6 +340,9 @@ test_that("recipes that derive predictors from split columns by type selectors s
   df <- data.frame(subject = paste0("s", rep(1:30, each = 4)))
   df$outcome <- factor(rep(rbinom(30, 1, 0.5), each = 4), labels = c("ctrl", "case"))
   df$strat <- paste(df$outcome, rep(sample(c("x", "y"), 30, TRUE), each = 4))
+  # factors, so step_dummy() accepts them in every recipes version (newer
+  # versions reject character columns before bioLeak's check can run)
+  df$subject <- factor(df$subject); df$strat <- factor(df$strat)
   for (j in 1:4) df[[paste0("g", j)]] <- rnorm(n)
   sp <- make_split_plan(df, outcome = "outcome", mode = "subject_grouped", group = "subject",
                         v = 4, stratify = TRUE, stratify_by = "strat", progress = FALSE)

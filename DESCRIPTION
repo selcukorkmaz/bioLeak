@@ -1,7 +1,7 @@
 Package: bioLeak
 Type: Package
 Title: Leakage-Safe Modeling and Auditing for Genomic and Clinical Data
-Version: 0.4.0
+Version: 0.4.1
 Authors@R: c(
     person("Selcuk", "Korkmaz", role = c("aut","cre"), email = "selcukorkmaz@gmail.com",
            comment = c(ORCID = "0000-0003-4632-6850"))
@@ -10,7 +10,10 @@ Description: Prevents and detects information leakage in biomedical machine lear
   Provides leakage-resistant split policies (subject-grouped, batch-blocked, study leave-out, time-ordered),
   guarded preprocessing (train-only imputation, normalization, filtering, feature selection),
   cross-validated fitting with common learners, permutation-gap auditing, batch and fold association tests,
-  and duplicate detection.
+  and duplicate detection. The package is described in Korkmaz (2026)
+  <doi:10.48550/arXiv.2604.10965>. Confidence intervals from cv_ci() and the
+  test in delta_lsi() use the corrected resampled t-test of Nadeau and Bengio (2003)
+  <doi:10.1023/A:1024068626366>.
 License: MIT + file LICENSE
 URL: https://github.com/selcukorkmaz/bioLeak
 BugReports: https://github.com/selcukorkmaz/bioLeak/issues

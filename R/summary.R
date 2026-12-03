@@ -26,7 +26,9 @@
 #' `duplicate_scope = "train_test"` filters to pairs that cross train/test;
 #' set `duplicate_scope = "all"` to include within-fold duplicates.
 #' Sections are reported as "not available" when the corresponding audit
-#' component was not computed.
+#' component was not computed. The Mechanism Risk Assessment table (one flag,
+#' evidence type, statistic and p-value per mechanism class, computed from the
+#' checks above) is printed only with `details = TRUE`.
 #'
 #' @seealso [plot_perm_distribution()], [plot_fold_balance()], [plot_overlap_checks()]
 #'
@@ -38,6 +40,11 @@
 #'   the underlying values.
 #' @param ... Unused. Included for S3 method compatibility; additional
 #'   arguments are ignored.
+#' @param details Logical scalar, given by name. If `TRUE`, also print the
+#'   Mechanism Risk Assessment table (one row per mechanism class with its
+#'   flag, evidence, statistic and p-value). Defaults to `FALSE`: the table is
+#'   omitted and the Interpretation names any flagged mechanism. The table is
+#'   also stored in `object@info$mechanism_summary`.
 #' @return Invisibly returns `object` after printing the summary.
 #' @examples
 #' set.seed(1)
@@ -69,9 +76,10 @@
 #' summary(audit) # prints the audit report and returns `audit` invisibly
 #'
 #' @export
-summary.LeakAudit <- function(object, digits = 3, ...) {
+summary.LeakAudit <- function(object, digits = 3, ..., details = FALSE) {
   if (!inherits(object, "LeakAudit"))
     stop("Object must be a 'LeakAudit'.", call. = FALSE)
+  .summary_check_flag(details, "details")
 
   cat("\n==============================\n")
   cat(" bioLeak Leakage Audit Summary\n")
@@ -292,14 +300,19 @@ summary.LeakAudit <- function(object, digits = 3, ...) {
 
   # --- Mechanism risk assessment ---
   mech <- object@info$mechanism_summary %||% data.frame()
-  if (is.data.frame(mech) && nrow(mech) > 0) {
-    cat("Mechanism Risk Assessment:\n")
-    cols <- intersect(c("mechanism_class", "flagged", "evidence", "statistic", "p_value"),
-                      names(mech))
-    print(mech[, cols, drop = FALSE], row.names = FALSE)
-    cat("\n")
-  } else {
-    cat("Mechanism Risk Assessment: not available.\n\n")
+  mech_ok <- is.data.frame(mech) && nrow(mech) > 0
+  # J7: the table is printed only with details = TRUE; by default the
+  # Interpretation below names any flagged mechanism.
+  if (details) {
+    if (mech_ok) {
+      cat("Mechanism Risk Assessment:\n")
+      cols <- intersect(c("mechanism_class", "flagged", "evidence", "statistic", "p_value"),
+                        names(mech))
+      print(mech[, cols, drop = FALSE], row.names = FALSE)
+      cat("\n")
+    } else {
+      cat("Mechanism Risk Assessment: not available.\n\n")
+    }
   }
 
   # --- Overall interpretation ---
@@ -329,11 +342,15 @@ summary.LeakAudit <- function(object, digits = 3, ...) {
     leak_flags <- mech$mechanism_class[mech$flagged %in% TRUE &
                                          mech$mechanism_class != "non_random_signal"]
     if (length(leak_flags)) {
-      cat(sprintf("  %s Flagged leakage mechanisms: %s (see Mechanism Risk Assessment).\n",
-                  warn_sym, paste(leak_flags, collapse = ", ")))
+      cat(sprintf("  %s Flagged leakage mechanisms: %s%s.\n",
+                  warn_sym, paste(leak_flags, collapse = ", "),
+                  if (details) " (see Mechanism Risk Assessment)" else ""))
     } else {
       cat("  No leakage mechanism flagged; these checks cannot rule leakage out.\n")
     }
+  }
+  if (!details && mech_ok) {
+    cat("  (summary(..., details = TRUE) adds the mechanism table)\n")
   }
 
   invisible(object)
@@ -344,8 +361,10 @@ summary.LeakAudit <- function(object, digits = 3, ...) {
 #' Prints a compact console report for a [LeakFit] object created by
 #' [fit_resample()]. The report lists task/outcome metadata, learners,
 #' total folds, and cross-validated metrics summarized as mean and standard
-#' deviation across completed folds, plus a small audit table with per-fold
-#' train/test sizes and retained feature counts.
+#' deviation across completed folds, plus a one-line overview of the per-fold
+#' audit (number of folds with results, train/test sizes and retained feature
+#' counts, as a value or a range). With `folds = TRUE` it prints the per-fold audit table
+#' (first five rows) instead.
 #'
 #' This summary is meant for quick sanity checks of the resampling setup and
 #' performance. It does not run leakage diagnostics and will not detect target
@@ -360,6 +379,10 @@ summary.LeakAudit <- function(object, digits = 3, ...) {
 #'   returned data.
 #' @param ... Unused. Included for S3 method compatibility; changing these
 #'   values has no effect.
+#' @param folds Logical scalar, given by name. If `TRUE`, print the first five
+#'   rows of the per-fold audit table (`object@audit`) instead of the one-line
+#'   overview. Defaults to `FALSE`. The overview leaves out the train/test
+#'   sizes when they are not recorded.
 #' @return Invisibly returns `object@metric_summary`, a data frame of per-learner
 #'   metric means and standard deviations computed across folds. This function
 #'   does not recompute metrics.
@@ -400,9 +423,10 @@ summary.LeakAudit <- function(object, digits = 3, ...) {
 #' summary_df
 #'
 #' @export
-summary.LeakFit <- function(object, digits = 3, ...) {
+summary.LeakFit <- function(object, digits = 3, ..., folds = FALSE) {
   if (!inherits(object, "LeakFit"))
     stop("Object must be of class 'LeakFit'.")
+  .summary_check_flag(folds, "folds")
 
   cat("\n===========================\n")
   cat(" bioLeak Model Fit Summary\n")
@@ -446,15 +470,54 @@ summary.LeakFit <- function(object, digits = 3, ...) {
 
   # Audit information
   if (nrow(object@audit) > 0) {
-    cat("Audit overview:\n")
-    audit_df <- head(object@audit, 5)
-    print(audit_df, row.names = FALSE)
-    cat("\n")
+    if (folds) {
+      cat("Audit overview:\n")
+      audit_df <- head(object@audit, 5)
+      print(audit_df, row.names = FALSE)
+      cat("\n")
+    } else {
+      cat(.summary_fit_audit_line(object@audit), "\n", sep = "")
+      cat("  (summary(..., folds = TRUE) prints up to 5 rows of the table)\n\n")
+    }
   } else {
     cat("No audit information stored.\n\n")
   }
 
   invisible(object@metric_summary)
+}
+
+# One-line description of a LeakFit audit table (J7): number of folds, the
+# train/test row counts and retained feature counts, each as a single value
+# or a min-max range across rows.
+.summary_fit_audit_line <- function(a) {
+  rng <- function(x) {
+    if (is.factor(x)) x <- as.character(x)
+    x <- suppressWarnings(as.numeric(x))
+    x <- x[is.finite(x)]
+    if (!length(x)) return(NA_character_)
+    fmt <- function(v) format(v, scientific = FALSE, trim = TRUE)
+    lo <- min(x); hi <- max(x)
+    if (lo == hi) fmt(lo) else paste0(fmt(lo), "-", fmt(hi))
+  }
+  k <- if ("fold" %in% names(a)) length(unique(stats::na.omit(a$fold))) else nrow(a)
+  parts <- sprintf("%d fold%s", k, if (k == 1L) "" else "s")
+  tr <- if ("n_train" %in% names(a)) rng(a$n_train) else NA_character_
+  te <- if ("n_test" %in% names(a)) rng(a$n_test) else NA_character_
+  if (!is.na(tr) && !is.na(te)) {
+    parts <- c(parts, sprintf("train %s / test %s rows", tr, te))
+  }
+  ff <- if ("features_final" %in% names(a)) rng(a$features_final) else NA_character_
+  parts <- c(parts, if (is.na(ff)) "features not recorded" else
+    sprintf("%s feature%s", ff, if (identical(ff, "1")) "" else "s"))
+  paste0("Per-fold audit: ", paste(parts, collapse = "; "))
+}
+
+.summary_check_flag <- function(x, name) {
+  if (!is.logical(x) || length(x) != 1L || is.na(x)) {
+    .bio_stop(sprintf("`%s` must be TRUE or FALSE.", name),
+              class = "bioLeak_input_error")
+  }
+  invisible(x)
 }
 
 #' Summarize a nested tuning result

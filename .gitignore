@@ -22,6 +22,7 @@
 ^Meta$
 ^\.claude$
 paper/
+paper.zip
 
 # pkgdown site (built by CI, deployed to the gh-pages branch)
 docs/

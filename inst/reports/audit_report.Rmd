@@ -109,8 +109,10 @@ tryCatch({
 tryCatch({
   if (identical(task, "binomial")) {
     cal <- calibration_summary(audit@fit)
-    if (is.data.frame(cal) && nrow(cal) > 0L) {
-      print(cal)
+    cal_curve <- if (is.data.frame(cal)) cal else cal$curve
+    if (is.data.frame(cal_curve) && nrow(cal_curve) > 0L) {
+      if (!is.data.frame(cal) && is.data.frame(cal$metrics)) print(cal$metrics)
+      print(cal_curve[!is.na(cal_curve$n) & cal_curve$n > 0L, , drop = FALSE])
     } else {
       print(empty_df("Calibration summary returned no results."))
     }
@@ -126,12 +128,14 @@ tryCatch({
 tryCatch({
   if (identical(task, "binomial") && has_ggplot2) {
     cal <- calibration_summary(audit@fit)
-    if (is.data.frame(cal) && nrow(cal) > 0L &&
-        all(c("bin_midpoint", "observed_rate") %in% names(cal))) {
-      p <- ggplot2::ggplot(cal, ggplot2::aes(x = bin_midpoint, y = observed_rate)) +
+    cal_curve <- if (is.data.frame(cal)) cal else cal$curve
+    if (is.data.frame(cal_curve) && nrow(cal_curve) > 0L &&
+        all(c("pred_mean", "obs_rate", "n") %in% names(cal_curve))) {
+      cal_curve <- cal_curve[!is.na(cal_curve$n) & cal_curve$n > 0L, , drop = FALSE]
+      p <- ggplot2::ggplot(cal_curve, ggplot2::aes(x = pred_mean, y = obs_rate)) +
         ggplot2::geom_point() +
         ggplot2::geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "grey50") +
-        ggplot2::labs(x = "Predicted probability", y = "Observed rate",
+        ggplot2::labs(x = "Mean predicted probability", y = "Observed rate",
                       title = "Calibration Curve") +
         ggplot2::theme_minimal()
       print(p)

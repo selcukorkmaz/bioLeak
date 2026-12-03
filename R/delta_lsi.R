@@ -745,9 +745,7 @@ summary.LeakDeltaLSI <- function(object, digits = 3L, ...) {
   cat(sprintf("Metric:            %s\n", object@metric))
   cat(sprintf("Exchangeability:   %s  (reported only; same corrected test)\n",
               object@exchangeability))
-  cat(sprintf("Inference tier:    %s%s\n", object@tier,
-              if (identical(object@tier, "D_insufficient")) "" else
-                "  (label kept for compatibility; test is the corrected t)"))
+  cat(sprintf("Inference tier:    %s\n", object@tier))
   cat(sprintf("R_eff:             %d folds per repeat  (R_leaky=%s, R_guarded=%s, paired=%s)\n",
               object@R_eff,
               object@info[["R_naive"]]   %||% "?",

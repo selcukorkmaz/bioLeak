@@ -17,7 +17,8 @@ No return value, called for side effects (prints a brief summary
 Prints a brief one-screen summary of a LeakAudit, including
   task and outcome, the permutation-gap statistic, and counts of
   batch-association rows, target-leakage features, and duplicate pairs.
-  Use \code{summary()} for the full diagnostic report.
+  Use \code{summary()} for the diagnostic report and
+  \code{summary(object, details = TRUE)} for the mechanism table.
 }
 \examples{
 set.seed(1)

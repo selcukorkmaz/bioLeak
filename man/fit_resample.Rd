@@ -197,10 +197,12 @@ df <- data.frame(
 splits <- make_split_plan(df, outcome = "outcome",
                       mode = "subject_grouped", group = "subject", v = 5)
 
-# glmnet learner (requires glmnet package)
-fit <- fit_resample(df, outcome = "outcome", splits = splits,
+# glmnet learner (requires the suggested glmnet package)
+if (requireNamespace("glmnet", quietly = TRUE)) {
+  fit <- fit_resample(df, outcome = "outcome", splits = splits,
                       learner = "glmnet", metrics = "auc")
-summary(fit)
+  summary(fit)
+}
 
 # Custom learner (logistic regression) - no extra packages needed
 custom <- list(

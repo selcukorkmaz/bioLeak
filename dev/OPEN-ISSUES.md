@@ -475,6 +475,32 @@ flag (reproduced: `flag_fdr` FALSE, adjusted p 5.9e-7 at `target_alpha =
 1e-9`, flag TRUE). Pre-existing; the help page now states the rule as it is.
 Decide whether the flag should use `flag_fdr` when an adjustment is chosen.
 
+## BL-26 — fold order, and so seeded results, depend on the collation locale, OPEN
+Found 2026-11-26 in the M4 replication run (JSS revision, G12).
+`make_split_plan()` orders folds by `levels(as.factor(...))`
+(`R/make_split_plan.R`, `.as_factor()`: `study_loocv` line 739,
+`subject_grouped` line 589), and `as.factor()` sorts by `LC_COLLATE`.
+Reproduced: study labels `TCGA_eset`, `TCGA.RNASeqV2_eset` swap fold 2 and
+fold 3 between `LC_ALL=C` and `tr_TR.UTF-8`. Effect: Section 4 of
+`replication.R` under bioLeak 0.4.0 on the same Mac gives guarded AUC 0.60968
+vs 0.61125, permutation gap 0.10899 vs 0.11098, multivariate scan p 0.0297 vs
+0.0198 (tr_TR vs C); the C run matches the stored Intel values. The
+fold-order -> result link (per-fold random streams) is inferred, not traced.
+The `batch` path keeps first-appearance order (line 651), so the paths are
+inconsistent. Fix direction: locale-free level order (e.g.
+`sort(unique(x), method = "radix")`) — changes fold numbering for some users,
+so it needs a NEWS entry.
+
+## BL-27 — summary() overview and arguments: limits outside the J7 contract, OPEN (documented)
+Found 2026-11-27 in the J7 review rounds (JSS revision). Not reachable from
+`fit_resample()` output, so left as limits: (a) `.summary_fit_audit_line()`
+counts `nrow(audit)` as folds when the audit table has no `fold` column
+(would count learner rows with several learners) and prints "0 folds" when
+every fold id is NA; `fit_resample()` always fills `fold`. (b) a misspelt
+`fold = TRUE` / `detail = TRUE` goes into `...` and is ignored silently, as
+any unused argument of these S3 methods always was. Decide whether
+`summary()` methods should warn on unused `...` arguments.
+
 ## BL-7 — Phase 1–2 behaviour changes undocumented
 - **Severity:** major (release blocker) · **Status:** fixed (uncommitted): NEWS has Breaking changes and New features sections for Phase 1–2 · **Found:** 2026-11-11 review
 - **Problem:** `NEWS.md` has no entry for `stratify_by`, grouped time series,

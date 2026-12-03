@@ -213,7 +213,10 @@ test_that("real splitGraph specs are accepted for every mode", {
   expect_error(as_leaksplits(spec_st, data = dat, outcome = "y", v = 2),
                "places all samples in 1 group")
 
-  # min_cut composite severs secondary bridges so as_leaksplits + fit_resample succeed cleanly
+  # min_cut composite severs secondary bridges so as_leaksplits + fit_resample succeed cleanly.
+  # Needs a splitGraph whose min_cut strategy takes `k` (after splitGraph 0.5.0).
+  skip_if_not("k" %in% names(formals(splitGraph::derive_split_constraints)),
+              "installed splitGraph has no min_cut `k` argument")
   spec_mc <- splitGraph::as_split_spec(
     splitGraph::derive_split_constraints(g, mode = "composite", strategy = "min_cut",
                                          via = c("subject", "site"), k = 3L),

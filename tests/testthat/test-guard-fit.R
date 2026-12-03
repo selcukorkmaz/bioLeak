@@ -380,6 +380,7 @@ test_that("transform without batch labels warns when batch adjustment is enabled
 })
 
 test_that("fit_resample gives one aggregated unseen-batch warning under batch-blocked CV", {
+  skip_if_not_installed("glmnet")
   set.seed(7)
   df <- data.frame(batch = rep(c("B1", "B2", "B3"), each = 16),
                    y = factor(rep(c("ctrl", "case"), 24)),
@@ -569,6 +570,7 @@ test_that("unseen = 'error' gives a consistent message", {
 })
 
 test_that("missing batch labels warn once in guard_fit and once in fit_resample", {
+  skip_if_not_installed("glmnet")
   d <- .ba_data(); b_na <- d$batch; b_na[c(3, 25)] <- NA
   w <- testthat::capture_warnings(
     guard_fit(d$X, d$y, steps = list(batch_adjust = list(method = "location_scale", batch = b_na),
@@ -623,6 +625,7 @@ test_that("a numeric kept batch column does not exempt features sharing its name
 })
 
 test_that("fit_resample names folds with no adjustment and reports a single batch once", {
+  skip_if_not_installed("glmnet")
   set.seed(23)
   df <- data.frame(batch = rep(c("B1", "B2", "B3"), each = 20),
                    y = factor(c(rep("ctrl", 20), rep("case", 20), rep(c("ctrl", "case"), 10))),
@@ -663,6 +666,7 @@ test_that("unseen = 'error' under batch-blocked CV names the cause in the final 
 })
 
 test_that("keep_batch_col on a split column warns that it has no effect", {
+  skip_if_not_installed("glmnet")
   set.seed(32)
   df <- data.frame(batch = rep(c("B1", "B2", "B3"), each = 16), y = factor(rep(c("a", "b"), 24)),
                    g1 = rnorm(48), g2 = rnorm(48), stringsAsFactors = FALSE)

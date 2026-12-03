@@ -56,6 +56,7 @@ test_that("multiple learners produce separate rows", {
 })
 
 test_that("fit_resample metric_summary gains _ci_lo/_ci_hi columns", {
+  skip_if_not_installed("glmnet")
   set.seed(1)
   df <- data.frame(
     subject = rep(1:30, each = 2),
@@ -148,6 +149,7 @@ test_that("cv_ci validates sizes and folds_per_repeat", {
 })
 
 test_that("cv_ci defaults to nadeau_bengio and takes sizes from a LeakFit (BL-17)", {
+  skip_if_not_installed("glmnet")
   set.seed(1)
   df <- data.frame(id = 1:60, y = factor(rep(c("a", "b"), 30)), x1 = rnorm(60), x2 = rnorm(60))
   sp <- make_split_plan(df, outcome = "y", mode = "subject_grouped", group = "id",

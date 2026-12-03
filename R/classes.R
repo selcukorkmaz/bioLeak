@@ -191,7 +191,8 @@ LeakDeltaLSI <- function(...) methods::new("LeakDeltaLSI", ...)
 #' @description Prints a brief one-screen summary of a LeakAudit, including
 #'   task and outcome, the permutation-gap statistic, and counts of
 #'   batch-association rows, target-leakage features, and duplicate pairs.
-#'   Use \code{summary()} for the full diagnostic report.
+#'   Use \code{summary()} for the diagnostic report and
+#'   \code{summary(object, details = TRUE)} for the mechanism table.
 #' @param object A \code{LeakAudit} object.
 #' @return No return value, called for side effects (prints a brief summary
 #'   to the console). Returns \code{object} invisibly.
@@ -255,6 +256,6 @@ setMethod("show", "LeakAudit", function(object) {
               if (is.data.frame(object@target_assoc)) nrow(object@target_assoc) else 0L))
   cat(sprintf("  Duplicate pairs:    %d\n",
               if (is.data.frame(object@duplicates)) nrow(object@duplicates) else 0L))
-  cat("Use summary(<obj>) for the full diagnostic report.\n")
+  cat("Use summary(<obj>) for the diagnostic report.\n")
   invisible(object)
 })

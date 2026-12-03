@@ -4,7 +4,7 @@
 \alias{summary.LeakFit}
 \title{Summarize a LeakFit object}
 \usage{
-\method{summary}{LeakFit}(object, digits = 3, ...)
+\method{summary}{LeakFit}(object, digits = 3, ..., folds = FALSE)
 }
 \arguments{
 \item{object}{A [LeakFit] object returned by [fit_resample()]. It should
@@ -17,6 +17,11 @@ returned data.}
 
 \item{...}{Unused. Included for S3 method compatibility; changing these
 values has no effect.}
+
+\item{folds}{Logical scalar, given by name. If `TRUE`, print the first five
+rows of the per-fold audit table (`object@audit`) instead of the one-line
+overview. Defaults to `FALSE`. The overview leaves out the train/test
+sizes when they are not recorded.}
 }
 \value{
 Invisibly returns `object@metric_summary`, a data frame of per-learner
@@ -27,8 +32,10 @@ Invisibly returns `object@metric_summary`, a data frame of per-learner
 Prints a compact console report for a [LeakFit] object created by
 [fit_resample()]. The report lists task/outcome metadata, learners,
 total folds, and cross-validated metrics summarized as mean and standard
-deviation across completed folds, plus a small audit table with per-fold
-train/test sizes and retained feature counts.
+deviation across completed folds, plus a one-line overview of the per-fold
+audit (number of folds with results, train/test sizes and retained feature
+counts, as a value or a range). With `folds = TRUE` it prints the per-fold audit table
+(first five rows) instead.
 }
 \details{
 This summary is meant for quick sanity checks of the resampling setup and

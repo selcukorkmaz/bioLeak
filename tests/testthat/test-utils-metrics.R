@@ -52,10 +52,12 @@ test_that("parsnip survival predictions are oriented as risk for every engine", 
   sp <- make_split_plan(df, outcome = c("time", "status"), mode = "subject_grouped",
                         group = "id", v = 4, progress = FALSE)
   # survreg "time" rises with survival; censored rpart "time" rises with hazard.
+  # The censored rpart engine needs packages CRAN machines may lack.
   specs <- list(
-    survreg = parsnip::survival_reg() |> parsnip::set_engine("survival"),
-    rpart = parsnip::decision_tree() |> parsnip::set_mode("censored regression") |>
-      parsnip::set_engine("rpart"))
+    survreg = parsnip::survival_reg() |> parsnip::set_engine("survival"))
+  rpart_spec <- parsnip::decision_tree() |> parsnip::set_mode("censored regression") |>
+    parsnip::set_engine("rpart")
+  if (engine_available(rpart_spec)) specs$rpart <- rpart_spec
   for (nm in names(specs)) {
     f <- suppressWarnings(fit_resample(df, outcome = c("time", "status"), splits = sp,
                                        learner = specs[[nm]], metrics = "cindex"))
@@ -86,6 +88,7 @@ test_that("survival direction that cannot be decided gives NA predictions with a
   y <- survival::Surv(rexp(n, 0.1 * exp(1.2 * X$x1)), rbinom(n, 1, 0.8))
   spec <- parsnip::decision_tree() |> parsnip::set_mode("censored regression") |>
     parsnip::set_engine("rpart")
+  skip_if_not(engine_available(spec), "censored rpart engine dependencies not installed")
   fit <- parsnip::fit_xy(spec, x = X[1:90, ], y = y[1:90])
   ok <- bioLeak:::.bio_surv_risk_pred(fit, X[91:120, ], X[1:90, ], y[1:90])
   expect_gt(survival::concordance(y[91:120] ~ ok, reverse = TRUE)$concordance, 0.6)

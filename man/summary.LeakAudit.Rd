@@ -4,7 +4,7 @@
 \alias{summary.LeakAudit}
 \title{Summarize a leakage audit}
 \usage{
-\method{summary}{LeakAudit}(object, digits = 3, ...)
+\method{summary}{LeakAudit}(object, digits = 3, ..., details = FALSE)
 }
 \arguments{
 \item{object}{A `LeakAudit` object from [audit_leakage()]. The summary reads
@@ -17,6 +17,12 @@ the underlying values.}
 
 \item{...}{Unused. Included for S3 method compatibility; additional
 arguments are ignored.}
+
+\item{details}{Logical scalar, given by name. If `TRUE`, also print the
+Mechanism Risk Assessment table (one row per mechanism class with its
+flag, evidence, statistic and p-value). Defaults to `FALSE`: the table is
+omitted and the Interpretation names any flagged mechanism. The table is
+also stored in `object@info$mechanism_summary`.}
 }
 \value{
 Invisibly returns `object` after printing the summary.
@@ -48,7 +54,9 @@ similarity threshold used during [audit_leakage()]. By default,
 `duplicate_scope = "train_test"` filters to pairs that cross train/test;
 set `duplicate_scope = "all"` to include within-fold duplicates.
 Sections are reported as "not available" when the corresponding audit
-component was not computed.
+component was not computed. The Mechanism Risk Assessment table (one flag,
+evidence type, statistic and p-value per mechanism class, computed from the
+checks above) is printed only with `details = TRUE`.
 }
 \examples{
 set.seed(1)

@@ -90,6 +90,7 @@ test_that("compact = TRUE produces fold_assignments", {
 })
 
 test_that("combined splits pass through to fit_resample successfully", {
+  skip_if_not_installed("glmnet")
   set.seed(42)
   df <- data.frame(
     subject = rep(1:20, each = 3),

@@ -17,7 +17,9 @@ No return value, called for side effects (prints a brief summary
 Prints a brief one-screen summary of a LeakFit, including
   task and outcome, fold count and status (successful, skipped, failed),
   and the headline cross-validated metric. Use \code{summary()} for the
-  full per-fold diagnostic report.
+  metric summary and a per-fold audit overview, and
+  \code{summary(object, folds = TRUE)} for the first rows of the per-fold
+  audit table.
 }
 \examples{
 set.seed(1)

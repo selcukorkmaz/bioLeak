@@ -269,7 +269,7 @@ test_that("perfectly confounded axes (1:1 subject-batch) still produce valid fol
 # Mechanism summary in audit output
 # ============================================================
 
-test_that("summary(audit) output contains Mechanism Risk Assessment", {
+test_that("summary(audit, details = TRUE) output contains Mechanism Risk Assessment", {
   set.seed(1)
   df <- data.frame(
     subject = rep(1:6, each = 2),
@@ -302,7 +302,7 @@ test_that("summary(audit) output contains Mechanism Risk Assessment", {
   audit <- audit_leakage(fit, metric = "auc", B = 5,
                          X_ref = df[, c("x1", "x2")], seed = 1)
 
-  out <- capture.output(summary(audit))
+  out <- capture.output(summary(audit, details = TRUE))
   expect_true(any(grepl("Mechanism Risk Assessment", out)))
   expect_true(any(grepl("non_random_signal", out)))
 })

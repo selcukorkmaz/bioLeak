@@ -150,10 +150,12 @@
 #' splits <- make_split_plan(df, outcome = "outcome",
 #'                       mode = "subject_grouped", group = "subject", v = 5)
 #'
-#' # glmnet learner (requires glmnet package)
-#' fit <- fit_resample(df, outcome = "outcome", splits = splits,
+#' # glmnet learner (requires the suggested glmnet package)
+#' if (requireNamespace("glmnet", quietly = TRUE)) {
+#'   fit <- fit_resample(df, outcome = "outcome", splits = splits,
 #'                       learner = "glmnet", metrics = "auc")
-#' summary(fit)
+#'   summary(fit)
+#' }
 #'
 #' # Custom learner (logistic regression) - no extra packages needed
 #' custom <- list(
@@ -1873,7 +1875,9 @@ fit_resample <- function(x, outcome, splits,
 #' @description Prints a brief one-screen summary of a LeakFit, including
 #'   task and outcome, fold count and status (successful, skipped, failed),
 #'   and the headline cross-validated metric. Use \code{summary()} for the
-#'   full per-fold diagnostic report.
+#'   metric summary and a per-fold audit overview, and
+#'   \code{summary(object, folds = TRUE)} for the first rows of the per-fold
+#'   audit table.
 #' @param object A \code{LeakFit} object.
 #' @return No return value, called for side effects (prints a brief summary
 #'   to the console). Returns \code{object} invisibly.
@@ -1932,7 +1936,7 @@ setMethod("show", "LeakFit", function(object) {
   cat(sprintf("  Folds:          %d  (mode = %s)\n",
               n_folds, object@splits@mode))
   cat(fold_status_str)
-  cat("Use summary(<obj>) for the full diagnostic report.\n")
+  cat("Use summary(<obj>) for the diagnostic report.\n")
   invisible(object)
 })
 

@@ -1,3 +1,39 @@
+# bioLeak 0.4.1
+
+## Bug fixes
+
+* `audit_report()` now shows calibration for binary outcomes: the template
+  expected a data frame with other column names than
+  `calibration_summary()` returns, so every report said "Calibration summary
+  returned no results". It now prints the calibration metrics (ECE, MCE,
+  Brier) and the non-empty bins, and draws the curve (JSS revision review,
+  G9).
+
+## Documentation and printing
+
+* DESCRIPTION cites the package paper (Korkmaz 2026, arXiv) and Nadeau and
+  Bengio (2003) for the corrected resampled t-test (CRAN request, G21).
+* `?audit_leakage`: the description now states what the batch check tests
+  (batch-outcome association per independent unit, fold-batch spread, and
+  shared batches), matching the Details section; the `audit_batch_assoc()`
+  entry no longer says chi-squared only; `nn_k` gives the size at which the
+  approximate neighbour search is used (`n > 500` or `n * p > 1.5e6`, not
+  `n > 3000`) (G6, G13).
+* `summary()` of a `delta_lsi()` result no longer says the tier label was
+  "kept for compatibility"; the labels were renamed in 0.4.0 (G7).
+* `summary()` prints less by default (JSS review, J7). For a `LeakFit` it
+  gives a one-line overview of the per-fold audit (folds, train/test sizes,
+  feature counts) instead of the table; `folds = TRUE` prints its first five
+  rows. For a `LeakAudit` it omits the Mechanism Risk Assessment table (one
+  flag per mechanism class, derived from the checks printed above it); the
+  Interpretation still names flagged mechanisms, and `details = TRUE` prints
+  the table. Both arguments must be given by name. `show()` of both objects
+  no longer calls `summary()` the "full" report. Stored results are
+  unchanged.
+* The vignette builds when workflows, xgboost or ranger is installed but
+  recipes or yardstick is not: three chunks used objects that are created
+  only when both are installed, and now check for them.
+
 # bioLeak 0.4.0
 
 ## Dependency changes
@@ -293,8 +329,7 @@
     `study_loocv`), not the number of repeats: repeats sharpen the estimate
     but add no independent units, so they no longer raise the tier.
   - Tiers: D below 3 folds per repeat or unpaired; C 3-9; B 10-19; A 20+.
-    Tier labels are unchanged for compatibility; tiers A-C all report a
-    p-value and CIs, and `inference_ok` is `TRUE` whenever they are finite.
+    Tiers A-C all report a p-value and CIs, and `inference_ok` is `TRUE` whenever they are finite.
   - `exchangeability` is stored and reported only. `block_size`, `M_boot`,
     `M_flip` and `seed` are ignored (a warning is issued for `block_size`).
   - `info` gains `test`, `se`, `df`, `rho`, `n_fold_deltas`, `n_test_sets`
