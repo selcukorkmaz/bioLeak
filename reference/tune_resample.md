@@ -245,6 +245,9 @@ A list of class \`"LeakTune"\` with components:
   |                                                                            
   |======================================================================| 100%
 #> → A | warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground
+#> There were issues with some computations   A: x1
+#> There were issues with some computations   A: x3
+#> 
 #> 
   |                                                                            
   |                                                                      |   0%

@@ -12,7 +12,7 @@ reflects the stored audit results only; it does not recompute any tests.
 
 ``` r
 # S3 method for class 'LeakAudit'
-summary(object, digits = 3, ...)
+summary(object, digits = 3, ..., details = FALSE)
 ```
 
 ## Arguments
@@ -33,6 +33,14 @@ summary(object, digits = 3, ...)
 
   Unused. Included for S3 method compatibility; additional arguments are
   ignored.
+
+- details:
+
+  Logical scalar, given by name. If \`TRUE\`, also print the Mechanism
+  Risk Assessment table (one row per mechanism class with its flag,
+  evidence, statistic and p-value). Defaults to \`FALSE\`: the table is
+  omitted and the Interpretation names any flagged mechanism. The table
+  is also stored in \`object@info\$mechanism_summary\`.
 
 ## Value
 
@@ -57,7 +65,10 @@ provided \`X_ref\` features and the similarity threshold used during
 \[audit_leakage()\]. By default, \`duplicate_scope = "train_test"\`
 filters to pairs that cross train/test; set \`duplicate_scope = "all"\`
 to include within-fold duplicates. Sections are reported as "not
-available" when the corresponding audit component was not computed.
+available" when the corresponding audit component was not computed. The
+Mechanism Risk Assessment table (one flag, evidence type, statistic and
+p-value per mechanism class, computed from the checks above) is printed
+only with \`details = TRUE\`.
 
 ## See also
 
@@ -183,17 +194,10 @@ summary(audit) # prints the audit report and returns `audit` invisibly
 #> No near-duplicates detected.
 #>   Expected by chance: 0.0 pairs
 #> 
-#> Mechanism Risk Assessment:
-#>        mechanism_class flagged        evidence statistic  p_value
-#>      non_random_signal   FALSE permutation_gap 0.2666670 0.166667
-#>  confounding_alignment   FALSE     batch_assoc        NA       NA
-#>   proxy_target_leakage   FALSE    target_assoc 0.4444444       NA
-#>      duplicate_overlap   FALSE      duplicates        NA       NA
-#>     temporal_lookahead   FALSE      duplicates        NA       NA
-#> 
 #> Interpretation:
 #>   ⚠ No significant non-random signal (p = 0.167): performance is not distinguishable from the label-permutation null.
 #>   A significant gap shows predictions carry signal; it does not show the
 #>   absence of leakage, which also produces a large gap.
 #>   No leakage mechanism flagged; these checks cannot rule leakage out.
+#>   (summary(..., details = TRUE) adds the mechanism table)
 ```

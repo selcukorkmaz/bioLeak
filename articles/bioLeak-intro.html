@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">bioLeak</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.4.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,7 +66,7 @@
                         <h4 data-toc-skip class="author">Selçuk
 Korkmaz</h4>
             
-            <h4 data-toc-skip class="date">2026-11-24</h4>
+            <h4 data-toc-skip class="date">2026-12-03</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/selcukorkmaz/bioLeak/blob/main/vignettes/bioLeak-intro.Rmd" class="external-link"><code>vignettes/bioLeak-intro.Rmd</code></a></small>
       <div class="d-none name"><code>bioLeak-intro.Rmd</code></div>
@@ -1069,13 +1069,8 @@ splits</strong></p>
 <span><span class="co">#&gt;   auc_ci_hi accuracy_ci_lo accuracy_ci_hi</span></span>
 <span><span class="co">#&gt; 1     0.812          0.618           0.77</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Audit overview:</span></span>
-<span><span class="co">#&gt;  fold n_train n_test          learner features_final</span></span>
-<span><span class="co">#&gt;     1     128     32 logistic_reg/glm             17</span></span>
-<span><span class="co">#&gt;     2     128     32 logistic_reg/glm             17</span></span>
-<span><span class="co">#&gt;     3     128     32 logistic_reg/glm             17</span></span>
-<span><span class="co">#&gt;     4     128     32 logistic_reg/glm             17</span></span>
-<span><span class="co">#&gt;     5     128     32 logistic_reg/glm             17</span></span>
+<span><span class="co">#&gt; Per-fold audit: 5 folds; train 128 / test 32 rows; 17 features</span></span>
+<span><span class="co">#&gt;   (summary(..., folds = TRUE) prints up to 5 rows of the table)</span></span>
 <span><span class="va">metrics_leaky</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">fit_leaky</span><span class="op">@</span><span class="va">metric_summary</span><span class="op">)</span></span>
 <span><span class="va">num_cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">metrics_leaky</span>, <span class="va">is.numeric</span>, <span class="fu"><a href="https://rdrr.io/r/base/logical.html" class="external-link">logical</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">metrics_leaky</span><span class="op">[</span><span class="va">num_cols</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">metrics_leaky</span><span class="op">[</span><span class="va">num_cols</span><span class="op">]</span>, <span class="va">round</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
@@ -1134,13 +1129,8 @@ predictors</strong></p>
 <span><span class="co">#&gt;   auc_ci_hi accuracy_ci_lo accuracy_ci_hi</span></span>
 <span><span class="co">#&gt; 1      0.89          0.411          0.764</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Audit overview:</span></span>
-<span><span class="co">#&gt;  fold n_train n_test          learner features_final</span></span>
-<span><span class="co">#&gt;     1     128     32 logistic_reg/glm             13</span></span>
-<span><span class="co">#&gt;     2     128     32 logistic_reg/glm             13</span></span>
-<span><span class="co">#&gt;     3     128     32 logistic_reg/glm             13</span></span>
-<span><span class="co">#&gt;     4     128     32 logistic_reg/glm             13</span></span>
-<span><span class="co">#&gt;     5     128     32 logistic_reg/glm             13</span></span>
+<span><span class="co">#&gt; Per-fold audit: 5 folds; train 128 / test 32 rows; 13 features</span></span>
+<span><span class="co">#&gt;   (summary(..., folds = TRUE) prints up to 5 rows of the table)</span></span>
 <span><span class="va">metrics_safe</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">fit_safe</span><span class="op">@</span><span class="va">metric_summary</span><span class="op">)</span></span>
 <span><span class="va">num_cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">metrics_safe</span>, <span class="va">is.numeric</span>, <span class="fu"><a href="https://rdrr.io/r/base/logical.html" class="external-link">logical</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">metrics_safe</span><span class="op">[</span><span class="va">num_cols</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">metrics_safe</span><span class="op">[</span><span class="va">num_cols</span><span class="op">]</span>, <span class="va">round</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
@@ -1183,11 +1173,11 @@ permutations. When multiple learners are passed,
 <code class="sourceCode R"><span><span class="co"># Fold-level diagnostics for reproducible troubleshooting</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">fit_safe</span><span class="op">@</span><span class="va">info</span><span class="op">$</span><span class="va">fold_status</span>, <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   fold    stage  status reason                    notes elapsed_sec</span></span>
-<span><span class="co">#&gt; 1    1 fold_run success   &lt;NA&gt; Successful learners: 1/1       0.015</span></span>
-<span><span class="co">#&gt; 2    2 fold_run success   &lt;NA&gt; Successful learners: 1/1       0.013</span></span>
-<span><span class="co">#&gt; 3    3 fold_run success   &lt;NA&gt; Successful learners: 1/1       0.012</span></span>
-<span><span class="co">#&gt; 4    4 fold_run success   &lt;NA&gt; Successful learners: 1/1       0.012</span></span>
-<span><span class="co">#&gt; 5    5 fold_run success   &lt;NA&gt; Successful learners: 1/1       0.013</span></span></code></pre></div>
+<span><span class="co">#&gt; 1    1 fold_run success   &lt;NA&gt; Successful learners: 1/1       0.019</span></span>
+<span><span class="co">#&gt; 2    2 fold_run success   &lt;NA&gt; Successful learners: 1/1       0.018</span></span>
+<span><span class="co">#&gt; 3    3 fold_run success   &lt;NA&gt; Successful learners: 1/1       0.017</span></span>
+<span><span class="co">#&gt; 4    4 fold_run success   &lt;NA&gt; Successful learners: 1/1       0.017</span></span>
+<span><span class="co">#&gt; 5    5 fold_run success   &lt;NA&gt; Successful learners: 1/1       0.018</span></span></code></pre></div>
 <p>Interpretation of <code>fold_status</code>:</p>
 <ul>
 <li>
@@ -1269,12 +1259,8 @@ the gradient boosting example below).</p>
 <span><span class="co">#&gt;   log_loss_ci_lo log_loss_ci_hi</span></span>
 <span><span class="co">#&gt; 1          1.003          1.239</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Audit overview:</span></span>
-<span><span class="co">#&gt;  fold n_train n_test learner features_final</span></span>
-<span><span class="co">#&gt;     1     120     40  ranger             14</span></span>
-<span><span class="co">#&gt;     2     120     40  ranger             14</span></span>
-<span><span class="co">#&gt;     3     120     40  ranger             14</span></span>
-<span><span class="co">#&gt;     4     120     40  ranger             14</span></span></code></pre></div>
+<span><span class="co">#&gt; Per-fold audit: 4 folds; train 120 / test 40 rows; 14 features</span></span>
+<span><span class="co">#&gt;   (summary(..., folds = TRUE) prints up to 5 rows of the table)</span></span></code></pre></div>
 <p>Multiclass fits compute accuracy, macro-F1, and log loss when class
 probabilities are available. <code>positive_class</code> is ignored for
 multiclass tasks.</p>
@@ -1335,12 +1321,8 @@ multiclass tasks.</p>
 <span><span class="co">#&gt;   learner cindex_mean cindex_sd cindex_ci_lo cindex_ci_hi</span></span>
 <span><span class="co">#&gt; 1  glmnet         0.5         0          0.5          0.5</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Audit overview:</span></span>
-<span><span class="co">#&gt;  fold n_train n_test learner features_final</span></span>
-<span><span class="co">#&gt;     1     120     40  glmnet             14</span></span>
-<span><span class="co">#&gt;     2     120     40  glmnet             14</span></span>
-<span><span class="co">#&gt;     3     120     40  glmnet             14</span></span>
-<span><span class="co">#&gt;     4     120     40  glmnet             14</span></span></code></pre></div>
+<span><span class="co">#&gt; Per-fold audit: 4 folds; train 120 / test 40 rows; 14 features</span></span>
+<span><span class="co">#&gt;   (summary(..., folds = TRUE) prints up to 5 rows of the table)</span></span></code></pre></div>
 <p>For survival tasks, supply
 <code>outcome = c(time_col, event_col)</code> or a <code>Surv</code>
 column; <code>stratify</code> is ignored for time/event outcomes and
@@ -1387,13 +1369,8 @@ column; <code>stratify</code> is ignored for time/event outcomes and
 <span><span class="co">#&gt;   learner auc_mean auc_sd auc_ci_lo auc_ci_hi</span></span>
 <span><span class="co">#&gt; 1  glmnet    0.633  0.163     0.329     0.937</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Audit overview:</span></span>
-<span><span class="co">#&gt;  fold n_train n_test learner features_final</span></span>
-<span><span class="co">#&gt;     1     128     32  glmnet             13</span></span>
-<span><span class="co">#&gt;     2     128     32  glmnet             13</span></span>
-<span><span class="co">#&gt;     3     128     32  glmnet             13</span></span>
-<span><span class="co">#&gt;     4     128     32  glmnet             13</span></span>
-<span><span class="co">#&gt;     5     128     32  glmnet             13</span></span></code></pre></div>
+<span><span class="co">#&gt; Per-fold audit: 5 folds; train 128 / test 32 rows; 13 features</span></span>
+<span><span class="co">#&gt;   (summary(..., folds = TRUE) prints up to 5 rows of the table)</span></span></code></pre></div>
 <p>This summary reflects the same guarded preprocessing but a different
 model configuration (here, <code>alpha = 0.5</code>). Use the mean +/-
 SD metrics to compare learner settings under identical splits.</p>
@@ -1445,17 +1422,14 @@ SD metrics to compare learner settings under identical splits.</p>
 <span><span class="co">#&gt;            learner auc_mean auc_sd auc_ci_lo auc_ci_hi</span></span>
 <span><span class="co">#&gt; 1 logistic_reg/glm    0.673  0.062     0.431     0.914</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Audit overview:</span></span>
-<span><span class="co">#&gt;  fold n_train n_test          learner features_final</span></span>
-<span><span class="co">#&gt;     1     104     56 logistic_reg/glm              3</span></span>
-<span><span class="co">#&gt;     2     108     52 logistic_reg/glm              3</span></span>
-<span><span class="co">#&gt;     3     108     52 logistic_reg/glm              3</span></span></code></pre></div>
+<span><span class="co">#&gt; Per-fold audit: 3 folds; train 104-108 / test 52-56 rows; 3 features</span></span>
+<span><span class="co">#&gt;   (summary(..., folds = TRUE) prints up to 5 rows of the table)</span></span></code></pre></div>
 <p>The summary is identical in structure to the <code>data.frame</code>
 case because <code><a href="../reference/fit_resample.html">fit_resample()</a></code> extracts predictors and
 metadata from the <code>SummarizedExperiment</code> object.</p>
-<p>Note that <code>features_final</code> here reflects only the assay
-predictors (<code>x1</code>, <code>x2</code>, <code>x3</code>), because
-the assay was constructed without metadata columns.</p>
+<p>Note that the feature count here reflects only the assay predictors
+(<code>x1</code>, <code>x2</code>, <code>x3</code>), because the assay
+was constructed without metadata columns.</p>
 </div>
 <div class="section level3">
 <h3 id="tidymodels-interoperability">Tidymodels interoperability<a class="anchor" aria-label="anchor" href="#tidymodels-interoperability"></a>
@@ -1549,7 +1523,11 @@ map group/batch/study/time metadata.</li>
 <p>Use <code>split_cols</code> to ensure split-defining metadata are
 dropped from predictors when using rsample inputs.</p>
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"workflows"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<code class="sourceCode R"><span><span class="co"># Uses `splits`, `spec` and `df` from the tidymodels chunk above, which runs</span></span>
+<span><span class="co"># only when recipes and yardstick are installed.</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"workflows"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"recipes"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"yardstick"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">wf</span> <span class="op">&lt;-</span> <span class="fu">workflows</span><span class="fu">::</span><span class="fu"><a href="https://workflows.tidymodels.org/reference/workflow.html" class="external-link">workflow</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu">workflows</span><span class="fu">::</span><span class="fu"><a href="https://workflows.tidymodels.org/reference/add_model.html" class="external-link">add_model</a></span><span class="op">(</span><span class="va">spec</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu">workflows</span><span class="fu">::</span><span class="fu"><a href="https://workflows.tidymodels.org/reference/add_formula.html" class="external-link">add_formula</a></span><span class="op">(</span><span class="va">outcome</span> <span class="op">~</span> <span class="va">x1</span> <span class="op">+</span> <span class="va">x2</span> <span class="op">+</span> <span class="va">x3</span><span class="op">)</span></span>
@@ -1566,7 +1544,7 @@ dropped from predictors when using rsample inputs.</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Workflow fit summary:\n"</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit_wf</span><span class="op">)</span></span>
 <span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"workflows not installed; skipping workflow example.\n"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"workflows, recipes or yardstick not installed; skipping workflow example.\n"</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span><span class="co">#&gt;   |                                                                              |                                                                      |   0%  |                                                                              |=======================                                               |  33%  |                                                                              |===============================================                       |  67%  |                                                                              |======================================================================| 100%</span></span>
 <span><span class="co">#&gt; Workflow fit summary:</span></span>
@@ -1588,11 +1566,8 @@ dropped from predictors when using rsample inputs.</p>
 <span><span class="co">#&gt;      learner auc_mean auc_sd auc_ci_lo auc_ci_hi</span></span>
 <span><span class="co">#&gt; 1 workflow_1    0.366  0.113    -0.078      0.81</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Audit overview:</span></span>
-<span><span class="co">#&gt;  fold n_train n_test    learner features_final</span></span>
-<span><span class="co">#&gt;     1      39     21 workflow_1              3</span></span>
-<span><span class="co">#&gt;     2      39     21 workflow_1              3</span></span>
-<span><span class="co">#&gt;     3      42     18 workflow_1              3</span></span></code></pre></div>
+<span><span class="co">#&gt; Per-fold audit: 3 folds; train 39-42 / test 18-21 rows; 3 features</span></span>
+<span><span class="co">#&gt;   (summary(..., folds = TRUE) prints up to 5 rows of the table)</span></span></code></pre></div>
 <p>When auditing rsample-based fits, pass
 <code>perm_mode = "subject_grouped"</code> (or set
 <code>attr(rs, "bioLeak_perm_mode") &lt;- "subject_grouped"</code>) so
@@ -1743,7 +1718,8 @@ ensuring all preprocessing remains guarded.</p>
 <div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"parsnip"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"xgboost"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"recipes"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"recipes"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"yardstick"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  </span>
 <span>  <span class="co"># 1. Define the model spec</span></span>
 <span>  <span class="va">xgb_spec</span> <span class="op">&lt;-</span> <span class="fu">parsnip</span><span class="fu">::</span><span class="fu"><a href="https://parsnip.tidymodels.org/reference/boost_tree.html" class="external-link">boost_tree</a></span><span class="op">(</span></span>
@@ -1776,7 +1752,7 @@ ensuring all preprocessing remains guarded.</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"XGBoost parsnip fit summary:\n"</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit_xgb</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"parsnip/xgboost/recipes not installed.\n"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"parsnip/xgboost/recipes/yardstick not installed.\n"</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span><span class="co">#&gt;   |                                                                              |                                                                      |   0%  |                                                                              |=======================                                               |  33%  |                                                                              |===============================================                       |  67%  |                                                                              |======================================================================| 100%</span></span>
 <span><span class="co">#&gt; XGBoost parsnip fit summary:</span></span>
@@ -1798,11 +1774,8 @@ ensuring all preprocessing remains guarded.</p>
 <span><span class="co">#&gt;              learner auc_mean auc_sd auc_ci_lo auc_ci_hi</span></span>
 <span><span class="co">#&gt; 1 boost_tree/xgboost    0.616  0.058     0.388     0.844</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Audit overview:</span></span>
-<span><span class="co">#&gt;  fold n_train n_test            learner features_final</span></span>
-<span><span class="co">#&gt;     1      39     21 boost_tree/xgboost              3</span></span>
-<span><span class="co">#&gt;     2      39     21 boost_tree/xgboost              3</span></span>
-<span><span class="co">#&gt;     3      42     18 boost_tree/xgboost              3</span></span>
+<span><span class="co">#&gt; Per-fold audit: 3 folds; train 39-42 / test 18-21 rows; 3 features</span></span>
+<span><span class="co">#&gt;   (summary(..., folds = TRUE) prints up to 5 rows of the table)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;              learner  auc_mean     auc_sd auc_ci_lo auc_ci_hi</span></span>
 <span><span class="co">#&gt; 1 boost_tree/xgboost 0.6157407 0.05800909 0.3878946 0.8435869</span></span></code></pre></div>
@@ -2137,19 +2110,12 @@ outcomes support it.</p>
 <span><span class="co">#&gt;    mechanism_class i j sim cross_fold cos_sim</span></span>
 <span><span class="co">#&gt;  duplicate_overlap 1 5   1       TRUE       1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Mechanism Risk Assessment:</span></span>
-<span><span class="co">#&gt;        mechanism_class flagged        evidence statistic   p_value</span></span>
-<span><span class="co">#&gt;      non_random_signal   FALSE permutation_gap 0.1084490 0.0952381</span></span>
-<span><span class="co">#&gt;  confounding_alignment   FALSE     batch_assoc 0.3082118 1.0000000</span></span>
-<span><span class="co">#&gt;   proxy_target_leakage   FALSE    target_assoc 0.3556299        NA</span></span>
-<span><span class="co">#&gt;      duplicate_overlap    TRUE      duplicates 1.0000000        NA</span></span>
-<span><span class="co">#&gt;     temporal_lookahead   FALSE      duplicates        NA        NA</span></span>
-<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Interpretation:</span></span>
 <span><span class="co">#&gt;   ⚠ No significant non-random signal (p = 0.095): performance is not distinguishable from the label-permutation null.</span></span>
 <span><span class="co">#&gt;   A significant gap shows predictions carry signal; it does not show the</span></span>
 <span><span class="co">#&gt;   absence of leakage, which also produces a large gap.</span></span>
-<span><span class="co">#&gt;   ⚠ Flagged leakage mechanisms: duplicate_overlap (see Mechanism Risk Assessment).</span></span>
+<span><span class="co">#&gt;   ⚠ Flagged leakage mechanisms: duplicate_overlap.</span></span>
+<span><span class="co">#&gt;   (summary(..., details = TRUE) adds the mechanism table)</span></span>
 <span><span class="va">pg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/audit_perm_gap.html">audit_perm_gap</a></span><span class="op">(</span><span class="va">audit</span><span class="op">)</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">pg</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">pg</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="co"># Permutation significance results</span></span>
@@ -2291,9 +2257,9 @@ artificially duplicated pair
 top of the list. Use <code>duplicate_scope = "all"</code> to include
 within-fold duplicates.</p>
 <p><strong>Mechanism risk assessment</strong></p>
-<p><code>summary(audit)</code> now includes a <strong>Mechanism Risk
-Assessment</strong> section that classifies leakage evidence into four
-mechanism classes:</p>
+<p><code>summary(audit, details = TRUE)</code> adds a <strong>Mechanism
+Risk Assessment</strong> table (omitted by default) that classifies
+leakage evidence into five mechanism classes:</p>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -2375,8 +2341,10 @@ flagged mechanisms point you to the specific audit slots that warrant
 deeper investigation.</p>
 <p><strong>Audit per learner</strong></p>
 <div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"ranger"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">&amp;&amp;</span> </span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"parsnip"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"ranger"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"parsnip"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"recipes"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"yardstick"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>    </span>
 <span>    <span class="co"># 1. Define specs</span></span>
 <span>    <span class="co"># Standard GLM (no tuning)</span></span>
@@ -2405,7 +2373,7 @@ deeper investigation.</p>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">audits</span><span class="op">)</span></span>
 <span>    </span>
 <span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"ranger/parsnip not installed.\n"</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"ranger/parsnip/recipes/yardstick not installed.\n"</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span><span class="co">#&gt;   |                                                                              |                                                                      |   0%  |                                                                              |=======================                                               |  33%  |                                                                              |===============================================                       |  67%  |                                                                              |======================================================================| 100%</span></span>
 <span><span class="co">#&gt;   |                                                                              |                                                                      |   0%  |                                                                              |=======================                                               |  33%  |                                                                              |===============================================                       |  67%  |                                                                              |======================================================================| 100%</span></span>
@@ -2551,11 +2519,8 @@ information from the future into the past. Use
 <span><span class="co">#&gt;            learner auc_mean auc_sd auc_ci_lo auc_ci_hi</span></span>
 <span><span class="co">#&gt; 1 logistic_reg/glm    0.619  0.066      0.36     0.877</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Audit overview:</span></span>
-<span><span class="co">#&gt;  fold n_train n_test          learner features_final</span></span>
-<span><span class="co">#&gt;     1      40     40 logistic_reg/glm             14</span></span>
-<span><span class="co">#&gt;     2      80     40 logistic_reg/glm             14</span></span>
-<span><span class="co">#&gt;     3     120     40 logistic_reg/glm             14</span></span></code></pre></div>
+<span><span class="co">#&gt; Per-fold audit: 3 folds; train 40-120 / test 40 rows; 14 features</span></span>
+<span><span class="co">#&gt;   (summary(..., folds = TRUE) prints up to 5 rows of the table)</span></span></code></pre></div>
 <p>Time-series splitting trains on growing windows, so performance can
 differ from standard CV simply because early folds have smaller training
 sets. Regardless of the score, the presence of the
@@ -2597,11 +2562,8 @@ blocks</strong></p>
 <span><span class="co">#&gt;            learner auc_mean auc_sd auc_ci_lo auc_ci_hi</span></span>
 <span><span class="co">#&gt; 1 logistic_reg/glm    0.608  0.042     0.442     0.773</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Audit overview:</span></span>
-<span><span class="co">#&gt;  fold n_train n_test          learner features_final</span></span>
-<span><span class="co">#&gt;     1      40     40 logistic_reg/glm             13</span></span>
-<span><span class="co">#&gt;     2      80     40 logistic_reg/glm             13</span></span>
-<span><span class="co">#&gt;     3     120     40 logistic_reg/glm             13</span></span>
+<span><span class="co">#&gt; Per-fold audit: 3 folds; train 40-120 / test 40 rows; 13 features</span></span>
+<span><span class="co">#&gt;   (summary(..., folds = TRUE) prints up to 5 rows of the table)</span></span>
 <span></span>
 <span><span class="va">audit_time</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/audit_leakage.html">audit_leakage</a></span><span class="op">(</span></span>
 <span>  <span class="va">fit_time_safe</span>,</span>
@@ -2667,19 +2629,12 @@ blocks</strong></p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; No near-duplicates detected.</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Mechanism Risk Assessment:</span></span>
-<span><span class="co">#&gt;        mechanism_class flagged        evidence statistic   p_value</span></span>
-<span><span class="co">#&gt;      non_random_signal   FALSE permutation_gap  0.100914 0.0952381</span></span>
-<span><span class="co">#&gt;  confounding_alignment   FALSE     batch_assoc        NA        NA</span></span>
-<span><span class="co">#&gt;   proxy_target_leakage   FALSE    target_assoc        NA        NA</span></span>
-<span><span class="co">#&gt;      duplicate_overlap   FALSE      duplicates        NA        NA</span></span>
-<span><span class="co">#&gt;     temporal_lookahead   FALSE      duplicates        NA        NA</span></span>
-<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Interpretation:</span></span>
 <span><span class="co">#&gt;   ⚠ No significant non-random signal (p = 0.095): performance is not distinguishable from the label-permutation null.</span></span>
 <span><span class="co">#&gt;   A significant gap shows predictions carry signal; it does not show the</span></span>
 <span><span class="co">#&gt;   absence of leakage, which also produces a large gap.</span></span>
 <span><span class="co">#&gt;   No leakage mechanism flagged; these checks cannot rule leakage out.</span></span>
+<span><span class="co">#&gt;   (summary(..., details = TRUE) adds the mechanism table)</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">audit_time</span><span class="op">@</span><span class="va">permutation_gap</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">audit_time</span><span class="op">@</span><span class="va">permutation_gap</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="co"># Time-series permutation significance results</span></span>
 <span>  <span class="va">audit_time</span><span class="op">@</span><span class="va">permutation_gap</span></span>
@@ -2696,9 +2651,8 @@ blocks</strong></p>
 <span><span class="op">}</span></span></code></pre></div>
 <p><img src="bioLeak-intro_files/figure-html/time-series-safe-1.png" class="r-plt" alt="" width="700"></p>
 <p>The safe fit summary provides the leakage-resistant performance
-estimate. Compare leaky vs. safe fits to gauge inflation risk;
-<code>features_final</code> should drop when the lookahead feature is
-removed.</p>
+estimate. Compare leaky vs. safe fits to gauge inflation risk; the
+feature count should drop when the lookahead feature is removed.</p>
 <p>The ACF plot shows the autocorrelation of out-of-fold predictions by
 lag. The dashed red lines represent the 95% confidence interval for
 white noise; large bars outside the bands indicate residual temporal
@@ -3044,7 +2998,7 @@ falls back to unpaired mode.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Metric:            auc</span></span>
 <span><span class="co">#&gt; Exchangeability:   iid  (reported only; same corrected test)</span></span>
-<span><span class="co">#&gt; Inference tier:    C_ttest_3_9_folds  (label kept for compatibility; test is the corrected t)</span></span>
+<span><span class="co">#&gt; Inference tier:    C_ttest_3_9_folds</span></span>
 <span><span class="co">#&gt; R_eff:             5 folds per repeat  (R_leaky=5, R_guarded=5, paired=TRUE)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Leaky pipeline:    0.716</span></span>
@@ -3729,19 +3683,12 @@ it.</li>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; No near-duplicates detected.</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Mechanism Risk Assessment:</span></span>
-<span><span class="co">#&gt;        mechanism_class flagged        evidence statistic  p_value</span></span>
-<span><span class="co">#&gt;      non_random_signal    TRUE permutation_gap  0.252991 0.047619</span></span>
-<span><span class="co">#&gt;  confounding_alignment   FALSE     batch_assoc        NA       NA</span></span>
-<span><span class="co">#&gt;   proxy_target_leakage   FALSE    target_assoc        NA       NA</span></span>
-<span><span class="co">#&gt;      duplicate_overlap   FALSE      duplicates        NA       NA</span></span>
-<span><span class="co">#&gt;     temporal_lookahead   FALSE      duplicates        NA       NA</span></span>
-<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Interpretation:</span></span>
 <span><span class="co">#&gt;   ✓ Non-random signal (p = 0.048, gap = 0.253).</span></span>
 <span><span class="co">#&gt;   A significant gap shows predictions carry signal; it does not show the</span></span>
 <span><span class="co">#&gt;   absence of leakage, which also produces a large gap.</span></span>
 <span><span class="co">#&gt;   No leakage mechanism flagged; these checks cannot rule leakage out.</span></span>
+<span><span class="co">#&gt;   (summary(..., details = TRUE) adds the mechanism table)</span></span>
 <span></span>
 <span><span class="co"># Step 2: confirmed guards reduced inflation; check residual DLSI</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"\ndelta_metric (naive vs guarded):"</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">result_dlsi</span><span class="op">@</span><span class="va">delta_metric</span>, <span class="fl">4</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>

@@ -3,14 +3,16 @@
 Prints a compact console report for a \[LeakFit\] object created by
 \[fit_resample()\]. The report lists task/outcome metadata, learners,
 total folds, and cross-validated metrics summarized as mean and standard
-deviation across completed folds, plus a small audit table with per-fold
-train/test sizes and retained feature counts.
+deviation across completed folds, plus a one-line overview of the
+per-fold audit (number of folds with results, train/test sizes and
+retained feature counts, as a value or a range). With \`folds = TRUE\`
+it prints the per-fold audit table (first five rows) instead.
 
 ## Usage
 
 ``` r
 # S3 method for class 'LeakFit'
-summary(object, digits = 3, ...)
+summary(object, digits = 3, ..., folds = FALSE)
 ```
 
 ## Arguments
@@ -31,6 +33,13 @@ summary(object, digits = 3, ...)
 
   Unused. Included for S3 method compatibility; changing these values
   has no effect.
+
+- folds:
+
+  Logical scalar, given by name. If \`TRUE\`, print the first five rows
+  of the per-fold audit table (\`object@audit\`) instead of the one-line
+  overview. Defaults to \`FALSE\`. The overview leaves out the
+  train/test sizes when they are not recorded.
 
 ## Value
 
@@ -109,11 +118,8 @@ summary_df <- summary(fit)
 #>   learner auc_mean auc_sd auc_ci_lo auc_ci_hi
 #> 1     glm    0.417  0.144     -0.15     0.984
 #> 
-#> Audit overview:
-#>  fold n_train n_test learner features_final
-#>     1       8      4     glm              2
-#>     2       8      4     glm              2
-#>     3       8      4     glm              2
+#> Per-fold audit: 3 folds; train 8 / test 4 rows; 2 features
+#>   (summary(..., folds = TRUE) prints up to 5 rows of the table)
 #> 
 summary_df
 #>   learner  auc_mean    auc_sd  auc_ci_lo auc_ci_hi

@@ -985,13 +985,8 @@ summary(fit_leaky)
 #>   auc_ci_hi accuracy_ci_lo accuracy_ci_hi
 #> 1     0.812          0.618           0.77
 #> 
-#> Audit overview:
-#>  fold n_train n_test          learner features_final
-#>     1     128     32 logistic_reg/glm             17
-#>     2     128     32 logistic_reg/glm             17
-#>     3     128     32 logistic_reg/glm             17
-#>     4     128     32 logistic_reg/glm             17
-#>     5     128     32 logistic_reg/glm             17
+#> Per-fold audit: 5 folds; train 128 / test 32 rows; 17 features
+#>   (summary(..., folds = TRUE) prints up to 5 rows of the table)
 metrics_leaky <- as.data.frame(fit_leaky@metric_summary)
 num_cols <- vapply(metrics_leaky, is.numeric, logical(1))
 metrics_leaky[num_cols] <- lapply(metrics_leaky[num_cols], round, digits = 3)
@@ -1054,13 +1049,8 @@ summary(fit_safe)
 #>   auc_ci_hi accuracy_ci_lo accuracy_ci_hi
 #> 1      0.89          0.411          0.764
 #> 
-#> Audit overview:
-#>  fold n_train n_test          learner features_final
-#>     1     128     32 logistic_reg/glm             13
-#>     2     128     32 logistic_reg/glm             13
-#>     3     128     32 logistic_reg/glm             13
-#>     4     128     32 logistic_reg/glm             13
-#>     5     128     32 logistic_reg/glm             13
+#> Per-fold audit: 5 folds; train 128 / test 32 rows; 13 features
+#>   (summary(..., folds = TRUE) prints up to 5 rows of the table)
 metrics_safe <- as.data.frame(fit_safe@metric_summary)
 num_cols <- vapply(metrics_safe, is.numeric, logical(1))
 metrics_safe[num_cols] <- lapply(metrics_safe[num_cols], round, digits = 3)
@@ -1109,11 +1099,11 @@ do not need a final model.
 # Fold-level diagnostics for reproducible troubleshooting
 head(fit_safe@info$fold_status, 5)
 #>   fold    stage  status reason                    notes elapsed_sec
-#> 1    1 fold_run success   <NA> Successful learners: 1/1       0.015
-#> 2    2 fold_run success   <NA> Successful learners: 1/1       0.013
-#> 3    3 fold_run success   <NA> Successful learners: 1/1       0.012
-#> 4    4 fold_run success   <NA> Successful learners: 1/1       0.012
-#> 5    5 fold_run success   <NA> Successful learners: 1/1       0.013
+#> 1    1 fold_run success   <NA> Successful learners: 1/1       0.019
+#> 2    2 fold_run success   <NA> Successful learners: 1/1       0.018
+#> 3    3 fold_run success   <NA> Successful learners: 1/1       0.017
+#> 4    4 fold_run success   <NA> Successful learners: 1/1       0.017
+#> 5    5 fold_run success   <NA> Successful learners: 1/1       0.018
 ```
 
 Interpretation of `fold_status`:
@@ -1196,12 +1186,8 @@ if (requireNamespace("ranger", quietly = TRUE)) {
 #>   log_loss_ci_lo log_loss_ci_hi
 #> 1          1.003          1.239
 #> 
-#> Audit overview:
-#>  fold n_train n_test learner features_final
-#>     1     120     40  ranger             14
-#>     2     120     40  ranger             14
-#>     3     120     40  ranger             14
-#>     4     120     40  ranger             14
+#> Per-fold audit: 4 folds; train 120 / test 40 rows; 14 features
+#>   (summary(..., folds = TRUE) prints up to 5 rows of the table)
 ```
 
 Multiclass fits compute accuracy, macro-F1, and log loss when class
@@ -1267,12 +1253,8 @@ if (requireNamespace("survival", quietly = TRUE) &&
 #>   learner cindex_mean cindex_sd cindex_ci_lo cindex_ci_hi
 #> 1  glmnet         0.5         0          0.5          0.5
 #> 
-#> Audit overview:
-#>  fold n_train n_test learner features_final
-#>     1     120     40  glmnet             14
-#>     2     120     40  glmnet             14
-#>     3     120     40  glmnet             14
-#>     4     120     40  glmnet             14
+#> Per-fold audit: 4 folds; train 120 / test 40 rows; 14 features
+#>   (summary(..., folds = TRUE) prints up to 5 rows of the table)
 ```
 
 For survival tasks, supply `outcome = c(time_col, event_col)` or a
@@ -1323,13 +1305,8 @@ if (requireNamespace("glmnet", quietly = TRUE)) {
 #>   learner auc_mean auc_sd auc_ci_lo auc_ci_hi
 #> 1  glmnet    0.633  0.163     0.329     0.937
 #> 
-#> Audit overview:
-#>  fold n_train n_test learner features_final
-#>     1     128     32  glmnet             13
-#>     2     128     32  glmnet             13
-#>     3     128     32  glmnet             13
-#>     4     128     32  glmnet             13
-#>     5     128     32  glmnet             13
+#> Per-fold audit: 5 folds; train 128 / test 32 rows; 13 features
+#>   (summary(..., folds = TRUE) prints up to 5 rows of the table)
 ```
 
 This summary reflects the same guarded preprocessing but a different
@@ -1386,18 +1363,15 @@ if (requireNamespace("SummarizedExperiment", quietly = TRUE)) {
 #>            learner auc_mean auc_sd auc_ci_lo auc_ci_hi
 #> 1 logistic_reg/glm    0.673  0.062     0.431     0.914
 #> 
-#> Audit overview:
-#>  fold n_train n_test          learner features_final
-#>     1     104     56 logistic_reg/glm              3
-#>     2     108     52 logistic_reg/glm              3
-#>     3     108     52 logistic_reg/glm              3
+#> Per-fold audit: 3 folds; train 104-108 / test 52-56 rows; 3 features
+#>   (summary(..., folds = TRUE) prints up to 5 rows of the table)
 ```
 
 The summary is identical in structure to the `data.frame` case because
 [`fit_resample()`](https://selcukorkmaz.github.io/bioLeak/reference/fit_resample.md)
 extracts predictors and metadata from the `SummarizedExperiment` object.
 
-Note that `features_final` here reflects only the assay predictors
+Note that the feature count here reflects only the assay predictors
 (`x1`, `x2`, `x3`), because the assay was constructed without metadata
 columns.
 
@@ -1492,7 +1466,11 @@ predictors when using rsample inputs.
 
 ``` r
 
-if (requireNamespace("workflows", quietly = TRUE)) {
+# Uses `splits`, `spec` and `df` from the tidymodels chunk above, which runs
+# only when recipes and yardstick are installed.
+if (requireNamespace("workflows", quietly = TRUE) &&
+    requireNamespace("recipes", quietly = TRUE) &&
+    requireNamespace("yardstick", quietly = TRUE)) {
   wf <- workflows::workflow() |>
     workflows::add_model(spec) |>
     workflows::add_formula(outcome ~ x1 + x2 + x3)
@@ -1509,7 +1487,7 @@ if (requireNamespace("workflows", quietly = TRUE)) {
   cat("Workflow fit summary:\n")
   summary(fit_wf)
 } else {
-  cat("workflows not installed; skipping workflow example.\n")
+  cat("workflows, recipes or yardstick not installed; skipping workflow example.\n")
 }
 #>   |                                                                              |                                                                      |   0%  |                                                                              |=======================                                               |  33%  |                                                                              |===============================================                       |  67%  |                                                                              |======================================================================| 100%
 #> Workflow fit summary:
@@ -1531,11 +1509,8 @@ if (requireNamespace("workflows", quietly = TRUE)) {
 #>      learner auc_mean auc_sd auc_ci_lo auc_ci_hi
 #> 1 workflow_1    0.366  0.113    -0.078      0.81
 #> 
-#> Audit overview:
-#>  fold n_train n_test    learner features_final
-#>     1      39     21 workflow_1              3
-#>     2      39     21 workflow_1              3
-#>     3      42     18 workflow_1              3
+#> Per-fold audit: 3 folds; train 39-42 / test 18-21 rows; 3 features
+#>   (summary(..., folds = TRUE) prints up to 5 rows of the table)
 ```
 
 When auditing rsample-based fits, pass `perm_mode = "subject_grouped"`
@@ -1686,7 +1661,8 @@ LightGBM, or SVMs while ensuring all preprocessing remains guarded.
 
 if (requireNamespace("parsnip", quietly = TRUE) &&
     requireNamespace("xgboost", quietly = TRUE) &&
-    requireNamespace("recipes", quietly = TRUE)) {
+    requireNamespace("recipes", quietly = TRUE) &&
+    requireNamespace("yardstick", quietly = TRUE)) {
   
   # 1. Define the model spec
   xgb_spec <- parsnip::boost_tree(
@@ -1719,7 +1695,7 @@ if (requireNamespace("parsnip", quietly = TRUE) &&
   cat("XGBoost parsnip fit summary:\n")
   print(summary(fit_xgb))
 } else {
-  cat("parsnip/xgboost/recipes not installed.\n")
+  cat("parsnip/xgboost/recipes/yardstick not installed.\n")
 }
 #>   |                                                                              |                                                                      |   0%  |                                                                              |=======================                                               |  33%  |                                                                              |===============================================                       |  67%  |                                                                              |======================================================================| 100%
 #> XGBoost parsnip fit summary:
@@ -1741,11 +1717,8 @@ if (requireNamespace("parsnip", quietly = TRUE) &&
 #>              learner auc_mean auc_sd auc_ci_lo auc_ci_hi
 #> 1 boost_tree/xgboost    0.616  0.058     0.388     0.844
 #> 
-#> Audit overview:
-#>  fold n_train n_test            learner features_final
-#>     1      39     21 boost_tree/xgboost              3
-#>     2      39     21 boost_tree/xgboost              3
-#>     3      42     18 boost_tree/xgboost              3
+#> Per-fold audit: 3 folds; train 39-42 / test 18-21 rows; 3 features
+#>   (summary(..., folds = TRUE) prints up to 5 rows of the table)
 #> 
 #>              learner  auc_mean     auc_sd auc_ci_lo auc_ci_hi
 #> 1 boost_tree/xgboost 0.6157407 0.05800909 0.3878946 0.8435869
@@ -2095,19 +2068,12 @@ summary(audit)
 #>    mechanism_class i j sim cross_fold cos_sim
 #>  duplicate_overlap 1 5   1       TRUE       1
 #> 
-#> Mechanism Risk Assessment:
-#>        mechanism_class flagged        evidence statistic   p_value
-#>      non_random_signal   FALSE permutation_gap 0.1084490 0.0952381
-#>  confounding_alignment   FALSE     batch_assoc 0.3082118 1.0000000
-#>   proxy_target_leakage   FALSE    target_assoc 0.3556299        NA
-#>      duplicate_overlap    TRUE      duplicates 1.0000000        NA
-#>     temporal_lookahead   FALSE      duplicates        NA        NA
-#> 
 #> Interpretation:
 #>   ⚠ No significant non-random signal (p = 0.095): performance is not distinguishable from the label-permutation null.
 #>   A significant gap shows predictions carry signal; it does not show the
 #>   absence of leakage, which also produces a large gap.
-#>   ⚠ Flagged leakage mechanisms: duplicate_overlap (see Mechanism Risk Assessment).
+#>   ⚠ Flagged leakage mechanisms: duplicate_overlap.
+#>   (summary(..., details = TRUE) adds the mechanism table)
 pg <- audit_perm_gap(audit)
 if (!is.null(pg) && nrow(pg) > 0) {
   # Permutation significance results
@@ -2254,8 +2220,9 @@ include within-fold duplicates.
 
 **Mechanism risk assessment**
 
-`summary(audit)` now includes a **Mechanism Risk Assessment** section
-that classifies leakage evidence into four mechanism classes:
+`summary(audit, details = TRUE)` adds a **Mechanism Risk Assessment**
+table (omitted by default) that classifies leakage evidence into five
+mechanism classes:
 
 | Mechanism class | Evidence slot | Flagging rule |
 |----|----|----|
@@ -2320,8 +2287,10 @@ slots that warrant deeper investigation.
 
 ``` r
 
-if (requireNamespace("ranger", quietly = TRUE) && 
-    requireNamespace("parsnip", quietly = TRUE)) {
+if (requireNamespace("ranger", quietly = TRUE) &&
+    requireNamespace("parsnip", quietly = TRUE) &&
+    requireNamespace("recipes", quietly = TRUE) &&
+    requireNamespace("yardstick", quietly = TRUE)) {
     
     # 1. Define specs
     # Standard GLM (no tuning)
@@ -2350,7 +2319,7 @@ if (requireNamespace("ranger", quietly = TRUE) &&
     print(audits)
     
 } else {
-    cat("ranger/parsnip not installed.\n")
+    cat("ranger/parsnip/recipes/yardstick not installed.\n")
 }
 #>   |                                                                              |                                                                      |   0%  |                                                                              |=======================                                               |  33%  |                                                                              |===============================================                       |  67%  |                                                                              |======================================================================| 100%
 #>   |                                                                              |                                                                      |   0%  |                                                                              |=======================                                               |  33%  |                                                                              |===============================================                       |  67%  |                                                                              |======================================================================| 100%
@@ -2507,11 +2476,8 @@ summary(fit_time_leaky)
 #>            learner auc_mean auc_sd auc_ci_lo auc_ci_hi
 #> 1 logistic_reg/glm    0.619  0.066      0.36     0.877
 #> 
-#> Audit overview:
-#>  fold n_train n_test          learner features_final
-#>     1      40     40 logistic_reg/glm             14
-#>     2      80     40 logistic_reg/glm             14
-#>     3     120     40 logistic_reg/glm             14
+#> Per-fold audit: 3 folds; train 40-120 / test 40 rows; 14 features
+#>   (summary(..., folds = TRUE) prints up to 5 rows of the table)
 ```
 
 Time-series splitting trains on growing windows, so performance can
@@ -2556,11 +2522,8 @@ summary(fit_time_safe)
 #>            learner auc_mean auc_sd auc_ci_lo auc_ci_hi
 #> 1 logistic_reg/glm    0.608  0.042     0.442     0.773
 #> 
-#> Audit overview:
-#>  fold n_train n_test          learner features_final
-#>     1      40     40 logistic_reg/glm             13
-#>     2      80     40 logistic_reg/glm             13
-#>     3     120     40 logistic_reg/glm             13
+#> Per-fold audit: 3 folds; train 40-120 / test 40 rows; 13 features
+#>   (summary(..., folds = TRUE) prints up to 5 rows of the table)
 
 audit_time <- audit_leakage(
   fit_time_safe,
@@ -2626,19 +2589,12 @@ summary(audit_time)
 #> 
 #> No near-duplicates detected.
 #> 
-#> Mechanism Risk Assessment:
-#>        mechanism_class flagged        evidence statistic   p_value
-#>      non_random_signal   FALSE permutation_gap  0.100914 0.0952381
-#>  confounding_alignment   FALSE     batch_assoc        NA        NA
-#>   proxy_target_leakage   FALSE    target_assoc        NA        NA
-#>      duplicate_overlap   FALSE      duplicates        NA        NA
-#>     temporal_lookahead   FALSE      duplicates        NA        NA
-#> 
 #> Interpretation:
 #>   ⚠ No significant non-random signal (p = 0.095): performance is not distinguishable from the label-permutation null.
 #>   A significant gap shows predictions carry signal; it does not show the
 #>   absence of leakage, which also produces a large gap.
 #>   No leakage mechanism flagged; these checks cannot rule leakage out.
+#>   (summary(..., details = TRUE) adds the mechanism table)
 if (!is.null(audit_time@permutation_gap) && nrow(audit_time@permutation_gap) > 0) {
   # Time-series permutation significance results
   audit_time@permutation_gap
@@ -2658,8 +2614,8 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
 ![](bioLeak-intro_files/figure-html/time-series-safe-1.png)
 
 The safe fit summary provides the leakage-resistant performance
-estimate. Compare leaky vs. safe fits to gauge inflation risk;
-`features_final` should drop when the lookahead feature is removed.
+estimate. Compare leaky vs. safe fits to gauge inflation risk; the
+feature count should drop when the lookahead feature is removed.
 
 The ACF plot shows the autocorrelation of out-of-fold predictions by
 lag. The dashed red lines represent the 95% confidence interval for
@@ -2973,7 +2929,7 @@ summary(result_dlsi)
 #> 
 #> Metric:            auc
 #> Exchangeability:   iid  (reported only; same corrected test)
-#> Inference tier:    C_ttest_3_9_folds  (label kept for compatibility; test is the corrected t)
+#> Inference tier:    C_ttest_3_9_folds
 #> R_eff:             5 folds per repeat  (R_leaky=5, R_guarded=5, paired=TRUE)
 #> 
 #> Leaky pipeline:    0.716
@@ -3450,19 +3406,12 @@ summary(audit_naive_dlsi)
 #> 
 #> No near-duplicates detected.
 #> 
-#> Mechanism Risk Assessment:
-#>        mechanism_class flagged        evidence statistic  p_value
-#>      non_random_signal    TRUE permutation_gap  0.252991 0.047619
-#>  confounding_alignment   FALSE     batch_assoc        NA       NA
-#>   proxy_target_leakage   FALSE    target_assoc        NA       NA
-#>      duplicate_overlap   FALSE      duplicates        NA       NA
-#>     temporal_lookahead   FALSE      duplicates        NA       NA
-#> 
 #> Interpretation:
 #>   ✓ Non-random signal (p = 0.048, gap = 0.253).
 #>   A significant gap shows predictions carry signal; it does not show the
 #>   absence of leakage, which also produces a large gap.
 #>   No leakage mechanism flagged; these checks cannot rule leakage out.
+#>   (summary(..., details = TRUE) adds the mechanism table)
 
 # Step 2: confirmed guards reduced inflation; check residual DLSI
 cat("\ndelta_metric (naive vs guarded):", round(result_dlsi@delta_metric, 4), "\n")

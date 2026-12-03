@@ -3,8 +3,8 @@
 Prints a brief one-screen summary of a LeakAudit, including task and
 outcome, the permutation-gap statistic, and counts of batch-association
 rows, target-leakage features, and duplicate pairs. Use
-[`summary()`](https://rdrr.io/r/base/summary.html) for the full
-diagnostic report.
+[`summary()`](https://rdrr.io/r/base/summary.html) for the diagnostic
+report and `summary(object, details = TRUE)` for the mechanism table.
 
 ## Usage
 
@@ -189,5 +189,5 @@ show(aud)
 #>   Batch association:  0 row(s)
 #>   Target leakage:     2 feature(s)
 #>   Duplicate pairs:    0
-#> Use summary(<obj>) for the full diagnostic report.
+#> Use summary(<obj>) for the diagnostic report.
 ```

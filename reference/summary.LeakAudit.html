@@ -19,7 +19,7 @@ only; it does not recompute any tests."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">bioLeak</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.4.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,7 +66,7 @@ only; it does not recompute any tests.</p>
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S3 method for class 'LeakAudit'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">object</span>, digits <span class="op">=</span> <span class="fl">3</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">object</span>, digits <span class="op">=</span> <span class="fl">3</span>, <span class="va">...</span>, details <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -88,6 +88,14 @@ the underlying values.</p></dd>
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Unused. Included for S3 method compatibility; additional
 arguments are ignored.</p></dd>
+
+
+<dt id="arg-details">details<a class="anchor" aria-label="anchor" href="#arg-details"></a></dt>
+<dd><p>Logical scalar, given by name. If `TRUE`, also print the
+Mechanism Risk Assessment table (one row per mechanism class with its
+flag, evidence, statistic and p-value). Defaults to `FALSE`: the table is
+omitted and the Interpretation names any flagged mechanism. The table is
+also stored in `object@info$mechanism_summary`.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -113,7 +121,9 @@ similarity threshold used during [audit_leakage()]. By default,
 `duplicate_scope = "train_test"` filters to pairs that cross train/test;
 set `duplicate_scope = "all"` to include within-fold duplicates.
 Sections are reported as "not available" when the corresponding audit
-component was not computed.</p>
+component was not computed. The Mechanism Risk Assessment table (one flag,
+evidence type, statistic and p-value per mechanism class, computed from the
+checks above) is printed only with `details = TRUE`.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -238,19 +248,12 @@ component was not computed.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> No near-duplicates detected.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Expected by chance: 0.0 pairs</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Mechanism Risk Assessment:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        mechanism_class flagged        evidence statistic  p_value</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      non_random_signal   FALSE permutation_gap 0.2666670 0.166667</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  confounding_alignment   FALSE     batch_assoc        NA       NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   proxy_target_leakage   FALSE    target_assoc 0.4444444       NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      duplicate_overlap   FALSE      duplicates        NA       NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     temporal_lookahead   FALSE      duplicates        NA       NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Interpretation:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ⚠ No significant non-random signal (p = 0.167): performance is not distinguishable from the label-permutation null.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   A significant gap shows predictions carry signal; it does not show the</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   absence of leakage, which also produces a large gap.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   No leakage mechanism flagged; these checks cannot rule leakage out.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (summary(..., details = TRUE) adds the mechanism table)</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

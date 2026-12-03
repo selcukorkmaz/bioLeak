@@ -3,11 +3,13 @@
 Computes a post-hoc leakage audit for a resampled model fit. The audit
 (1) runs a permutation-gap test comparing observed cross-validated
 performance to a label-permutation null (by default refitting when data
-are available; otherwise using fixed predictions), (2) tests whether
-fold assignments are associated with batch or study metadata
-(confounding by design), (3) scans features for unusually strong outcome
-proxies, and (4) flags duplicate or near-duplicate samples in a
-reference feature matrix.
+are available; otherwise using fixed predictions), (2) tests whether the
+outcome differs between batches or studies (one observation per
+independent unit), describes how batches are spread over folds, and
+flags confounding only when an associated batch is shared by training
+and test rows, (3) scans features for unusually strong outcome proxies,
+and (4) flags duplicate or near-duplicate samples in a reference feature
+matrix.
 
 The returned \[LeakAudit\] summarizes these diagnostics. It relies on
 the stored predictions, splits, and optional metadata; it does not refit
@@ -289,10 +291,11 @@ audit_leakage(
 
 - nn_k:
 
-  Integer scalar. For large datasets (\`n \> 3000\`) with \`RANN\`
-  installed, checks only the nearest \`nn_k\` neighbors per row. Larger
-  values increase sensitivity but slow the search. Ignored when full
-  comparisons are used. Default is 50.
+  Integer scalar. For larger datasets (\`n \> 500\` or \`n \* p \>
+  1.5e6\`) with \`RANN\` installed, checks only the nearest \`nn_k\`
+  neighbors per row, so some pairs above \`sim_threshold\` can be
+  missed. Larger values increase sensitivity but slow the search.
+  Ignored when full comparisons are used. Default is 50.
 
 - max_pairs:
 
@@ -434,7 +437,8 @@ recommended interface is the set of S4 accessor methods registered for
   – permutation-gap test data frame (the `permutation_gap` slot).
 
 - [`audit_batch_assoc`](https://selcukorkmaz.github.io/bioLeak/reference/audit_batch_assoc.md)`(audit)`
-  – batch / study chi-squared association data frame (`batch_assoc`).
+  – batch / study association data frame (`batch_assoc`): fold-batch and
+  batch-outcome tests and `span_frac`.
 
 - [`audit_target_assoc`](https://selcukorkmaz.github.io/bioLeak/reference/audit_target_assoc.md)`(audit)`
   – per-predictor target-association scan results (`target_assoc`).

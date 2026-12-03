@@ -270,9 +270,12 @@ splits <- make_split_plan(df, outcome = "outcome",
                       mode = "subject_grouped", group = "subject", v = 5)
 #> subject_grouped: repeat 1/1 done.
 
-# glmnet learner (requires glmnet package)
-fit <- fit_resample(df, outcome = "outcome", splits = splits,
+# glmnet learner (requires the suggested glmnet package)
+if (requireNamespace("glmnet", quietly = TRUE)) {
+  fit <- fit_resample(df, outcome = "outcome", splits = splits,
                       learner = "glmnet", metrics = "auc")
+  summary(fit)
+}
 #> 
   |                                                                            
   |                                                                      |   0%
@@ -354,7 +357,6 @@ fit <- fit_resample(df, outcome = "outcome", splits = splits,
 #> Warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground
 #> Warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground
 #> Warning: Option grouped=FALSE enforced in cv.glmnet, since < 3 observations per fold
-summary(fit)
 #> 
 #> ===========================
 #>  bioLeak Model Fit Summary
@@ -373,12 +375,8 @@ summary(fit)
 #>   learner auc_mean auc_sd auc_ci_lo auc_ci_hi
 #> 1  glmnet      0.5      0       0.5       0.5
 #> 
-#> Audit overview:
-#>  fold n_train n_test learner features_final
-#>     1      16      4  glmnet              2
-#>     2      16      4  glmnet              2
-#>     4      16      4  glmnet              2
-#>     5      16      4  glmnet              2
+#> Per-fold audit: 4 folds; train 16 / test 4 rows; 2 features
+#>   (summary(..., folds = TRUE) prints up to 5 rows of the table)
 #> 
 
 # Custom learner (logistic regression) - no extra packages needed
@@ -429,12 +427,7 @@ summary(fit2)
 #>   learner accuracy_mean accuracy_sd accuracy_ci_lo accuracy_ci_hi
 #> 1     glm           0.5        0.25          0.034          0.966
 #> 
-#> Audit overview:
-#>  fold n_train n_test learner features_final
-#>     1      16      4     glm              2
-#>     2      16      4     glm              2
-#>     3      16      4     glm              2
-#>     4      16      4     glm              2
-#>     5      16      4     glm              2
+#> Per-fold audit: 5 folds; train 16 / test 4 rows; 2 features
+#>   (summary(..., folds = TRUE) prints up to 5 rows of the table)
 #> 
 ```

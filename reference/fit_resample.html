@@ -9,7 +9,7 @@ leakage-protected preprocessing (guard_fit) and user-specified learners."></head
 
     <a class="navbar-brand me-2" href="../index.html">bioLeak</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.4.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -299,9 +299,12 @@ multiclass log-loss when requested.</p>
 <span class="r-in"><span>                      mode <span class="op">=</span> <span class="st">"subject_grouped"</span>, group <span class="op">=</span> <span class="st">"subject"</span>, v <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> subject_grouped: repeat 1/1 done.</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># glmnet learner (requires glmnet package)</span></span></span>
-<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">fit_resample</span><span class="op">(</span><span class="va">df</span>, outcome <span class="op">=</span> <span class="st">"outcome"</span>, splits <span class="op">=</span> <span class="va">splits</span>,</span></span>
+<span class="r-in"><span><span class="co"># glmnet learner (requires the suggested glmnet package)</span></span></span>
+<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"glmnet"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
+<span class="r-in"><span>  <span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">fit_resample</span><span class="op">(</span><span class="va">df</span>, outcome <span class="op">=</span> <span class="st">"outcome"</span>, splits <span class="op">=</span> <span class="va">splits</span>,</span></span>
 <span class="r-in"><span>                      learner <span class="op">=</span> <span class="st">"glmnet"</span>, metrics <span class="op">=</span> <span class="st">"auc"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
   |                                                                            
   |                                                                      |   0%</span>
@@ -383,7 +386,6 @@ multiclass log-loss when requested.</p>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>one multinomial or binomial class has fewer than 8  observations; dangerous ground</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>one multinomial or binomial class has fewer than 8  observations; dangerous ground</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Option grouped=FALSE enforced in cv.glmnet, since &lt; 3 observations per fold</span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ===========================</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  bioLeak Model Fit Summary</span>
@@ -402,12 +404,8 @@ multiclass log-loss when requested.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   learner auc_mean auc_sd auc_ci_lo auc_ci_hi</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1  glmnet      0.5      0       0.5       0.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Audit overview:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  fold n_train n_test learner features_final</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     1      16      4  glmnet              2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     2      16      4  glmnet              2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     4      16      4  glmnet              2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     5      16      4  glmnet              2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Per-fold audit: 4 folds; train 16 / test 4 rows; 2 features</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (summary(..., folds = TRUE) prints up to 5 rows of the table)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Custom learner (logistic regression) - no extra packages needed</span></span></span>
@@ -458,13 +456,8 @@ multiclass log-loss when requested.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   learner accuracy_mean accuracy_sd accuracy_ci_lo accuracy_ci_hi</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1     glm           0.5        0.25          0.034          0.966</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Audit overview:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  fold n_train n_test learner features_final</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     1      16      4     glm              2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     2      16      4     glm              2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     3      16      4     glm              2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     4      16      4     glm              2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     5      16      4     glm              2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Per-fold audit: 5 folds; train 16 / test 4 rows; 2 features</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (summary(..., folds = TRUE) prints up to 5 rows of the table)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 </code></pre></div>
     </div>

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">bioLeak</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.4.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,7 +41,26 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.4.0" id="bioleak-040">bioLeak 0.4.0<a class="anchor" aria-label="anchor" href="#bioleak-040"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.4.1" id="bioleak-041">bioLeak 0.4.1<a class="anchor" aria-label="anchor" href="#bioleak-041"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-0-4-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-4-1"></a></h3>
+<ul><li>
+<code><a href="../reference/audit_report.html">audit_report()</a></code> now shows calibration for binary outcomes: the template expected a data frame with other column names than <code><a href="../reference/calibration_summary.html">calibration_summary()</a></code> returns, so every report said “Calibration summary returned no results”. It now prints the calibration metrics (ECE, MCE, Brier) and the non-empty bins, and draws the curve (JSS revision review, G9).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-and-printing-0-4-1">Documentation and printing<a class="anchor" aria-label="anchor" href="#documentation-and-printing-0-4-1"></a></h3>
+<ul><li>DESCRIPTION cites the package paper (Korkmaz 2026, arXiv) and Nadeau and Bengio (2003) for the corrected resampled t-test (CRAN request, G21).</li>
+<li>
+<code><a href="../reference/audit_leakage.html">?audit_leakage</a></code>: the description now states what the batch check tests (batch-outcome association per independent unit, fold-batch spread, and shared batches), matching the Details section; the <code><a href="../reference/audit_batch_assoc.html">audit_batch_assoc()</a></code> entry no longer says chi-squared only; <code>nn_k</code> gives the size at which the approximate neighbour search is used (<code>n &gt; 500</code> or <code>n * p &gt; 1.5e6</code>, not <code>n &gt; 3000</code>) (G6, G13).</li>
+<li>
+<code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> of a <code><a href="../reference/delta_lsi.html">delta_lsi()</a></code> result no longer says the tier label was “kept for compatibility”; the labels were renamed in 0.4.0 (G7).</li>
+<li>
+<code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> prints less by default (JSS review, J7). For a <code>LeakFit</code> it gives a one-line overview of the per-fold audit (folds, train/test sizes, feature counts) instead of the table; <code>folds = TRUE</code> prints its first five rows. For a <code>LeakAudit</code> it omits the Mechanism Risk Assessment table (one flag per mechanism class, derived from the checks printed above it); the Interpretation still names flagged mechanisms, and <code>details = TRUE</code> prints the table. Both arguments must be given by name. <code>show()</code> of both objects no longer calls <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> the “full” report. Stored results are unchanged.</li>
+<li>The vignette builds when workflows, xgboost or ranger is installed but recipes or yardstick is not: three chunks used objects that are created only when both are installed, and now check for them.</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.4.0" id="bioleak-040">bioLeak 0.4.0<a class="anchor" aria-label="anchor" href="#bioleak-040"></a></h2><p class="text-muted">CRAN release: 2026-11-25</p>
 <div class="section level3">
 <h3 id="dependency-changes-0-4-0">Dependency changes<a class="anchor" aria-label="anchor" href="#dependency-changes-0-4-0"></a></h3>
 <ul><li>SummarizedExperiment moved from Imports to Suggests, so <code>install.packages("bioLeak")</code> no longer fails when the Bioconductor package is not installed (JSS review, J10). It is needed only for SummarizedExperiment input; such input without it now stops with an install hint.</li>
@@ -84,7 +103,7 @@
 <p><strong><code><a href="../reference/delta_lsi.html">delta_lsi()</a></code> inference replaced: corrected repeated-CV t-test.</strong> Repeated cross-validation re-uses the same data, so fold and repeat differences are correlated. The previous sign-flip tests treated them as independent and were badly anti-conservative with real model fits under a true null: 70% type-I error at alpha = 0.05 for 5-fold x 10 repeats on 100 samples, and 14-17% for the group-level test on leave-one-study-out designs. <code><a href="../reference/delta_lsi.html">delta_lsi()</a></code> now uses the Nadeau &amp; Bengio (2003) corrected variance <code>(1/J + n_test/n_train) * var(fold deltas)</code> with a t reference on <code>folds per repeat - 1</code> degrees of freedom (calibrated df, Bouckaert 2003), for every <code>exchangeability</code> setting. Folds that re-use an identical test set are counted once. In real-fit simulations (subject-grouped, batch-blocked, leave-one-study-out and rolling-origin designs, 1-20 repeats) type-I error stayed at or below 5%. CIs for <code>delta_metric</code> and <code>delta_lsi</code> use the same standard error; the BCa bootstrap is gone.</p>
 <ul><li>
 <code>R_eff</code> is now the number of folds per repeat (studies for <code>study_loocv</code>), not the number of repeats: repeats sharpen the estimate but add no independent units, so they no longer raise the tier.</li>
-<li>Tiers: D below 3 folds per repeat or unpaired; C 3-9; B 10-19; A 20+. Tier labels are unchanged for compatibility; tiers A-C all report a p-value and CIs, and <code>inference_ok</code> is <code>TRUE</code> whenever they are finite.</li>
+<li>Tiers: D below 3 folds per repeat or unpaired; C 3-9; B 10-19; A 20+. Tiers A-C all report a p-value and CIs, and <code>inference_ok</code> is <code>TRUE</code> whenever they are finite.</li>
 <li>
 <code>exchangeability</code> is stored and reported only. <code>block_size</code>, <code>M_boot</code>, <code>M_flip</code> and <code>seed</code> are ignored (a warning is issued for <code>block_size</code>).</li>
 <li>
