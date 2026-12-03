@@ -1102,7 +1102,7 @@ head(fit_safe@info$fold_status, 5)
 #> 1    1 fold_run success   <NA> Successful learners: 1/1       0.019
 #> 2    2 fold_run success   <NA> Successful learners: 1/1       0.018
 #> 3    3 fold_run success   <NA> Successful learners: 1/1       0.017
-#> 4    4 fold_run success   <NA> Successful learners: 1/1       0.017
+#> 4    4 fold_run success   <NA> Successful learners: 1/1       0.018
 #> 5    5 fold_run success   <NA> Successful learners: 1/1       0.018
 ```
 

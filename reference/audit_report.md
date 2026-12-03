@@ -198,5 +198,5 @@ if (requireNamespace("rmarkdown", quietly = TRUE) &&
   out_file <- audit_report(audit, output_dir = tempdir(), quiet = TRUE)
   out_file
 }
-#> [1] "/tmp/RtmpAaGNNS/bioLeak_audit_report.html"
+#> [1] "/tmp/RtmpwGMKG0/bioLeak_audit_report.html"
 ```
